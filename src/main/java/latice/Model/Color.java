@@ -1,4 +1,4 @@
-package latice.application;
+package latice.Model;
 
 public enum Color {
 	NAVY("navy"),

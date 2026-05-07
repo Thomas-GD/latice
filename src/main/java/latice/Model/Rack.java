@@ -3,8 +3,6 @@ package latice.Model;
 import java.util.ArrayList;
 import java.util.List;
 
-import latice.application.Tile;
-
 public class Rack {
 	private final int MAX_SIZE = 5;
 	private List rack = new ArrayList();
