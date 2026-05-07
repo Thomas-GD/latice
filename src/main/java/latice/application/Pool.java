@@ -1,34 +1,39 @@
 package latice.application;
 
+import latice.Model.Color;
+import latice.Model.Shape;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import latice.Model.Tile;
 
 public class Pool {
-	private boolean isEmpty = false;
-	
-	List<Tile> pool = new ArrayList<Tile>();
-	List<Color> color = new ArrayList<Color>();
-	color.addAll(List.of(Color.NAVY,Color.MAGENTA,Color.RED,Color.GREEN,Color.TEAL,Color.ORANGE));
-	
-	List<Shape> shape = new ArrayList<Shape>();
-	shape.addAll(List.of(Shape.FEATHER,Shape.BIRD,Shape.TURTLE,Shape.FLOWER,Shape.GECKO,Shape.DOLPHIN));
-	
-	for(Color colors : color) {
-		for(Shape shapes : shape) {
-			pool.add(new Tile(colors,shapes));
-		}
-	}
-	
-	public void shuffle() {
-		Collections.shuffle(this.pool);
-	}
-	
-	public isEmpty() {
-		isEmpty = this.pool.isEmpty();
-	}
-	
+    private List<Tile> pool = new ArrayList<>();
 
-	
-	
+    public Pool() {
+        List<Color> colors = Arrays.asList(Color.NAVY, Color.MAGENTA, Color.RED, Color.GREEN, Color.TEAL, Color.ORANGE);
+        List<Shape> shapes = Arrays.asList(Shape.FEATHER, Shape.BIRD, Shape.TURTLE, Shape.FLOWER, Shape.GECKO, Shape.DOLPHIN);
+
+        for (Color color : colors) {
+            for (Shape shape : shapes) {
+                pool.add(new Tile(color, shape));
+                pool.add(new Tile(color, shape));
+            }
+        }
+
+        shuffle();
+    }
+
+    public void shuffle() {
+        Collections.shuffle(this.pool);
+    }
+
+    public boolean isEmpty() {
+        return this.pool.isEmpty();
+    }
+    
+    public List<Tile> getPool() {
+        return pool;
+    }
 }

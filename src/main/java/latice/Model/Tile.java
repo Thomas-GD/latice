@@ -5,7 +5,6 @@ public class Tile {
 	private final Shape shape;
 	
 	public Tile(Color color, Shape shape) {
-		super();
 		this.color = color;
 		this.shape = shape;
 	}
