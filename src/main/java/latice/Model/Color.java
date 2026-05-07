@@ -9,11 +9,13 @@ public enum Color {
 	ORANGE("orange");
 	
 	private final String code;
-	Color(String string) {
-		this.code = "";
-		// TODO Auto-generated constructor stub
+	
+	Color(String code) {
+		this.code = code;
 	}
 
-
+	public String getCode() {
+		return code;
+	}
 	
 }

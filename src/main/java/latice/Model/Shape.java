@@ -9,9 +9,13 @@ public enum Shape {
 	DOLPHIN("dolphin");
 
 	private final String code;
-	Shape(String string) {
-		this.code = "";
-		// TODO Auto-generated constructor stub
+	
+	Shape(String code) {
+		this.code = code;
+	}
+	
+	public String getCode() {
+		return code;
 	}
 	
 

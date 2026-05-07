@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Rack {
 	private final int MAX_SIZE = 5;
-	private List rack = new ArrayList();
+	private List<Tile> rack = new ArrayList();
 	
 	public Rack(List rack) {
 		super();
@@ -13,15 +13,15 @@ public class Rack {
 	}
 	
 	public void addTile(Tile tile) {
-		//TODO
+		rack.add(tile);
 	}
 	
 	public void revomeTile(Tile tile) {
-		//TODO
+		rack.remove(tile);
 	}
 	
 	public void clear() {
-		//TODO
+		rack.clear();
 	}
 
 	public List getRack() {
