@@ -1,12 +1,9 @@
-package latice.application;
+package latice.Model;
 
-import latice.Model.Color;
-import latice.Model.Shape;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import latice.Model.Tile;
 
 public class Pool {
     private List<Tile> pool = new ArrayList<>();
