@@ -33,4 +33,12 @@ public class Pool {
     public List<Tile> getPool() {
         return pool;
     }
+    
+
+    public void separateInTwoPool() {
+    	List<Tile> poolTwo = new ArrayList<Tile>();
+    	for(int i = 0;i <= (pool.size()/2)-1;i++) {
+    		poolTwo.add(pool.remove(i));
+    	}
+    }
 }
