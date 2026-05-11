@@ -7,13 +7,13 @@ public class Rack {
 	private final int MAX_SIZE = 5;
 	private List<Tile> rack = new ArrayList();
 	
-	public Rack(List rack) {
-		super();
-		this.rack = rack;
+	public Rack() {
 	}
 	
 	public void addTile(Tile tile) {
-		rack.add(tile);
+		if (rack.size() < MAX_SIZE) {
+			rack.add(tile);
+		}
 	}
 	
 	public void revomeTile(Tile tile) {
