@@ -37,8 +37,9 @@ public class Pool {
 
     public void separateInTwoPool() {
     	List<Tile> poolTwo = new ArrayList<Tile>();
-    	for(int i = 0;i <= (pool.size()/2)-1;i++) {
+    	for(int i = (pool.size()/2)-1;i <= pool.size()-1;i++) {
     		poolTwo.add(pool.remove(i));
     	}
     }
+    
 }
