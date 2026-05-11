@@ -31,18 +31,25 @@ public class Pool {
         return this.pool.isEmpty();
     }
     
-    public List<Tile> getPool() {
+    public List<Tile> pool() {
         return pool;
+    }
+    
+    public List<Tile> poolTwo() {
+        return poolTwo;
     }
     
     public int getSize() {
     	return pool.size();
     }
-    	
+    
+    public int getSizeTwo() {
+    	return poolTwo.size();
+    }
+    
     public void separateInTwoPool() {
     	int initialSize = pool.size();
         int targetSize = initialSize / 2;
-        
         
         for (int i = initialSize - 1; i >= targetSize; i--) {
             poolTwo.add(pool.remove(i));

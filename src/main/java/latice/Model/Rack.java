@@ -8,6 +8,7 @@ public class Rack {
 	private List<Tile> rack = new ArrayList();
 	
 	public Rack() {
+		super();
 	}
 	
 	public void addTile(Tile tile) {
@@ -34,6 +35,10 @@ public class Rack {
 
 	public int getMAX_SIZE() {
 		return MAX_SIZE;
+	}
+	
+	public int getSize() {
+		return rack.size();
 	}
 	
 	
