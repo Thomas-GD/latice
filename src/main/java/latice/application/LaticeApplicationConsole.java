@@ -1,5 +1,6 @@
 package latice.application;
 
+import latice.Model.Board;
 import latice.Model.Pool;
 import latice.Model.Rack;
 
@@ -13,7 +14,7 @@ System.out.println("-- Et par Nathan                                --");
 System.out.println("-- Et par Trystan                               --");
 System.out.println("-- Et par Mathis                                --");
 System.out.println("--------------------------------------------------");
-
+/*
 Pool pool = new Pool();
 System.out.println(pool.getSize());
 pool.separateInTwoPool();
@@ -24,8 +25,9 @@ Rack rackPlayerTwo = new Rack();
 pool.drawInitialRacks(rackPlayerOne, rackPlayerTwo);
 System.out.println("Rack1 = " + rackPlayerOne.getRack());
 System.out.println("Rack2 = " + rackPlayerTwo.getRack());
-
+*/
+Board board = new Board();
+board.displayInConsole();
 	}
-
 }
 
