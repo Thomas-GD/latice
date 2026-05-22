@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rack {
-	private final int MAX_SIZE = 5;
-	private List<Tile> rack = new ArrayList();
+	public final static int MAX_SIZE = 5;
+	private List<Tile> rack = new ArrayList<>();
 	
 	public Rack() {
 		super();
@@ -25,11 +25,11 @@ public class Rack {
 		rack.clear();
 	}
 
-	public List getRack() {
+	public List<Tile> getRack() {
 		return rack;
 	}
 
-	public void setRack(List rack) {
+	public void setRack(List<Tile> rack) {
 		this.rack = rack;
 	}
 
