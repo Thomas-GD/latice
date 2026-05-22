@@ -63,6 +63,5 @@ public class Pool {
                 rack2.addTile(poolTwo.remove(poolTwo.size() - 1));
             }
         }
-    }
-    
+    }    
 }
