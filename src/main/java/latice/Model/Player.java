@@ -28,6 +28,22 @@ public class Player {
             }
         }
 	
+	public void drawRack() {
+    	this.pool.drawRack(this.rack);
+        }
+	
+	public List getRack() {
+		return this.rack.getRack();
+	}
+	
+	public List<Tile> getPool() {
+        return this.pool.getPool();
+    }
+	
+	public int getPoolSize() {
+		return this.pool.getSize();
+	}
+	
 	
 	
 	

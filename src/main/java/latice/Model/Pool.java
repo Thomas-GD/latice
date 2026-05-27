@@ -16,7 +16,7 @@ public class Pool {
         return this.pool.isEmpty();
     }
     
-    public List<Tile> pool() {
+    public List<Tile> getPool() {
         return pool;
     }
     
@@ -30,8 +30,9 @@ public class Pool {
     
     public void drawRack(Rack rack) {
     	while(rack.getSize() != 5) {
-    		rack.addTile(pool.remove(pool.size() - 1));
+    		rack.addTile(pool.remove(0));
             }
+    	this.shuffle();
         }
 
         

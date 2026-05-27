@@ -1,31 +1,35 @@
 package latice.application;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import latice.Model.Player;
 import latice.Model.Pool;
 import latice.Model.Rack;
+import latice.Model.StandardPool;
 
 public class LaticeTestCase {
 
 	public static void main(String[] args) {
 		System.out.println("=== DÉBUT DES TESTS UNITAIRES ===");
 
-        Pool pool = new Pool();
-        System.out.println("Taille initiale de la pioche : " + pool.getSize()); 
-
-        pool.separateInTwoPool();
-        System.out.println("Après séparation :");
-        System.out.println("- Pool 1 : " + pool.getSize());
-        System.out.println("- Pool 2 : " + pool.getSizeTwo());
-
-        Rack rack1 = new Rack();
-        Rack rack2 = new Rack();
-        pool.drawInitialRacks(rack1, rack2);
-
-        System.out.println("\n=== VÉRIFICATION DES RACKS ===");
-        System.out.println("Rack Joueur 1 : " + rack1.getRack());
-        System.out.println("Rack Joueur 2 : " + rack2.getRack());
-        System.out.println("Taille rack Joueur 1 : " + rack1.getSize());
-        System.out.println("Taille rack Joueur 2 : " + rack2.getSize());
-
+		List<Player> players = new ArrayList<Player>();
+		players.addAll(Arrays.asList(new Player("Bebert"), new Player("dédé")));
+		
+        StandardPool standardPool = new StandardPool();
+        
+        standardPool.separateInEquitablePool(players);
+        
+        for(Player player : players) {
+        	System.out.println("pool " + player.getPool());
+        	player.drawRack();
+        	System.out.println("rack " + player.getRack());
+        	System.out.println("pool " + player.getPool());
+        	System.out.println("pool " + player.getPoolSize());
+        }
+        
+        
     }
 }
 
