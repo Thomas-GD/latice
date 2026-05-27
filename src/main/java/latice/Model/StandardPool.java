@@ -40,16 +40,21 @@ public class StandardPool {
     	return pool.size();
     }
     
-    
-    public void separateInEquitablePool() {
+    public List<Tile> removeRange(int toIndex){
+    	List<Tile> temp = new ArrayList<Tile>();
+    	for(int i=0 ; i<=(toIndex-1);i++ ) {
+    		temp.add(pool.remove(0));
+    	}
+    	return temp;
+    }
+        
+    public void separateInEquitablePool(List<Player> players) {
     	int initialSize = pool.size();
         int targetSize = initialSize / NB_PLAYER;
 
-        for (int playerX = 1; playerX == NB_PLAYER;playerX ++) {
-        	Pool poolPlayer = new Pool();
-        	
+        for (Player player : players) {
+        	player.addPool(this.removeRange(targetSize));
         }
     }
-    
-    
+      
 }
