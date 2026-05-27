@@ -1,13 +1,12 @@
 package latice.Model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
-// On importe explicitement les classes nécessaires depuis src
-import latice.Model.Tile;
-import latice.Model.Color;
-import latice.Model.Shape;
 
 public class TileTest {
 
