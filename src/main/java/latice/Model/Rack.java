@@ -29,10 +29,6 @@ public class Rack {
 		return rack;
 	}
 
-	public void setRack(List rack) {
-		this.rack = rack;
-	}
-
 	public int getMAX_SIZE() {
 		return MAX_SIZE;
 	}

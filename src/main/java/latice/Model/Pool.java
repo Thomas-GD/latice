@@ -32,7 +32,7 @@ public class Pool {
     	while(rack.getSize() != 5) {
     		rack.addTile(pool.remove(0));
             }
-    	this.shuffle();
+    	
         }
 
         

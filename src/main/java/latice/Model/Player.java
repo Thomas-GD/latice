@@ -35,6 +35,9 @@ public class Player {
 	public List getRack() {
 		return this.rack.getRack();
 	}
+	public int getRackSize() {
+		return this.rack.getSize();
+	}
 	
 	public List<Tile> getPool() {
         return this.pool.getPool();
