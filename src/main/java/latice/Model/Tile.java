@@ -19,6 +19,11 @@ public class Tile {
 		return shape;
 	}
 	
+	public boolean matches(Tile other) {
+        if (other == null) return false;
+        return this.color == other.color || this.shape == other.shape;
+    }
+	
 	@Override
 	public String toString() {
 		return color.getCode() +" " + shape.getCode();
