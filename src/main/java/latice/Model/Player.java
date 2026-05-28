@@ -15,7 +15,6 @@ public class Player {
 		this.tilesPlaced = 0;
 		this.pool = new Pool();
 		this.rack = new Rack();
-		
 	}
 	
 	public void addTile(Tile tile) {
@@ -25,8 +24,8 @@ public class Player {
 	public void addPool(List<Tile> pool) {
     	while(!pool.isEmpty()) {
     		this.pool.addTile(pool.remove(0));
-            }
         }
+    }
 	
 	public void drawRack() {
     	this.pool.drawRack(this.rack);
@@ -35,6 +34,7 @@ public class Player {
 	public List getRack() {
 		return this.rack.getRack();
 	}
+	
 	public int getRackSize() {
 		return this.rack.getSize();
 	}
@@ -46,8 +46,25 @@ public class Player {
 	public int getPoolSize() {
 		return this.pool.getSize();
 	}
-	
-	
-	
-	
+
+	public int getPoint() {
+		return point;
+	}
+
+	public void setPoint(int point) {
+		this.point = point;
+	}
+
+	public int getTilesPlaced() {
+		return tilesPlaced;
+	}
+
+	public void setTilesPlaced(int tilesPlaced) {
+		this.tilesPlaced = tilesPlaced;
+	}
+
+	public String getName() {
+		return name;
+	}
+
 }
