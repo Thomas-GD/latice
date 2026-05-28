@@ -6,7 +6,19 @@ import java.util.List;
 
 public class Pool {
 
-	private List<Tile> pool = new ArrayList<>();
+    private List<Tile> pool = new ArrayList<>();
+   
+    public Pool() {
+        for (Color color : Color.values()) {
+            for (Shape shape : Shape.values()) {
+                pool.add(new Tile(color, shape));
+                pool.add(new Tile(color, shape));
+            }
+        }
+        shuffle();
+    }
+
+
 	
 	public void shuffle() {
         Collections.shuffle(this.pool);
@@ -32,8 +44,7 @@ public class Pool {
     	while(rack.getSize() != 5) {
     		rack.addTile(pool.remove(0));
             }
-    	
-        }
-
-        
+    	this.shuffle();
+        } 
 }
+

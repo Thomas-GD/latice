@@ -4,6 +4,8 @@ public class Square {
 	 
     private final SquareType type;
     private Tile tile;
+    private Integer x;
+    private Integer y;
  
     public Square(SquareType type) {
         this.type = type;
