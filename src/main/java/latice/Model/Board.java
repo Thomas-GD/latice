@@ -5,34 +5,81 @@ import java.util.Map;
 
 public class Board{
  
-    private final HashMap<String, Square> grid;
-    private int SIZE = 9;
-    private static final int[][] SUN_POSITIONS = {
-        {0, 0}, {1, 1}, {2, 2},
-        {0, 8}, {1, 7}, {2, 6},
-        {8, 0}, {7, 1}, {6, 2},
-        {6, 6}, {7, 7}, {8, 8},
-        {0, 4}, {4, 0}, {8, 4},
-        {4, 8}
-    };
-    	
- 
-    public Board() {
-        grid = new HashMap<String, Square>();
-        initBoard();
-    }
+	public static final int SIZE = 9;
+	private HashMap<Position, Tile> gridTile;
+	private HashMap<Position, SquareType> gridType = new HashMap<>();
+	
+	{
+	    gridType.put(new Position(0, 0), SquareType.SUN);
+	    gridType.put(new Position(1, 1), SquareType.SUN);
+	    gridType.put(new Position(2, 2), SquareType.SUN);
+	    gridType.put(new Position(0, 8), SquareType.SUN);
+	    gridType.put(new Position(1, 7), SquareType.SUN);
+	    gridType.put(new Position(2, 6), SquareType.SUN);
+	    gridType.put(new Position(8, 0), SquareType.SUN);
+	    gridType.put(new Position(7, 1), SquareType.SUN);
+	    gridType.put(new Position(6, 2), SquareType.SUN);
+	    gridType.put(new Position(6, 6), SquareType.SUN);
+	    gridType.put(new Position(7, 7), SquareType.SUN);
+	    gridType.put(new Position(8, 8), SquareType.SUN);
+	    gridType.put(new Position(0, 4), SquareType.SUN);
+	    gridType.put(new Position(4, 0), SquareType.SUN);
+	    gridType.put(new Position(8, 4), SquareType.SUN);
+	    gridType.put(new Position(4, 8), SquareType.SUN);
+	    gridType.put(new Position(4, 4), SquareType.MOON);
+	    
+	}
+	public HashMap<Position, Tile> getGridTile() {
+		return gridTile;
+	}
 
-    private void initBoard() {
-        for (int r = 0; r < SIZE; r++) {
-            for (int c = 0; c < SIZE; c++) {
-                grid.put(key(r, c), new Square(SquareType.NORMAL));
-            }
-        }
-        for (int[] pos : SUN_POSITIONS) {
-            grid.put(key(pos[0], pos[1]), new Square(SquareType.SUN));
-        }
-        grid.put(key(4, 4), new Square(SquareType.MOON));
-    }
+	public HashMap<Position, SquareType> getGridType() {
+		return gridType;
+	}
+	
+	public Board(HashMap<Position, Tile> gridTile) {
+		this.gridTile = gridTile;
+	} 
+	
+	public boolean isTileAt(Position pos) {
+		return this.gridTile.get(pos) instanceof Tile;
+	}
+	
+	public boolean isEmpty() {
+		return this.gridTile.isEmpty();
+	}
+
+
+	public boolean placeTile(Position pos,Tile tile) {
+		if (this.isTileAt(pos)) {
+			return false;
+		} else {
+			this.gridTile.put(pos, tile);
+			return true;
+		}
+	}
+	
+	public Tile getTile(Position pos) {
+		if (isTileAt(pos)) {
+			return this.gridTile.get(pos);
+		}
+		return null;
+	}
+	
+	public boolean removeTileAt(Position pos) {
+		if (this.isTileAt(pos)) {
+			this.gridTile.remove(pos);
+			return false;
+		} else {
+			
+			return true;
+		}
+	}
+
+	
+	/*
+
+ 
 
     private String key(int row, int col) {
         return row + "," + col;
@@ -152,9 +199,6 @@ public class Board{
         }
     }
 
-    public Map<String, Square> getGrid() {
-        return java.util.Collections.unmodifiableMap(grid);
-    }
  
     private String repeat(String s, int times) {
         StringBuilder sb = new StringBuilder();
@@ -170,4 +214,5 @@ public class Board{
         }
         return "Board(HashMap, " + grid.size() + " cases, " + occupied + " tuile(s) posée(s))";
     }
+    */
 }
