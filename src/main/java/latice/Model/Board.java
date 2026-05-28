@@ -8,13 +8,14 @@ public class Board{
     private final HashMap<String, Square> grid;
     private int SIZE = 9;
     private static final int[][] SUN_POSITIONS = {
-        {0, 4}, {1, 1}, {1, 7},
-        {2, 4},
-        {4, 0}, {4, 2}, {4, 6}, {4, 8},
-        {6, 4},
-        {7, 1}, {7, 7},
-        {8, 4}
+        {0, 0}, {1, 1}, {2, 2},
+        {0, 8}, {1, 7}, {2, 6},
+        {8, 0}, {7, 1}, {6, 2},
+        {6, 6}, {7, 7}, {8, 8},
+        {0, 4}, {4, 0}, {8, 4},
+        {4, 8}
     };
+    	
  
     public Board() {
         grid = new HashMap<String, Square>();
@@ -124,9 +125,9 @@ public class Board{
  
 
     public void displayInConsole() {
-        String sep = "   " + repeat("--------", SIZE);
+        String sep = "   " + repeat("-------", SIZE) + "--";
         System.out.println(sep);
-        System.out.println("   |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |");
+        System.out.println("   |   0  |   1  |   2  |   3  |   4  |   5  |   6  |   7  |   8  |");
         System.out.println(sep);
         for (int r = 0; r < SIZE; r++) {
             System.out.print(" " + r + " |");
@@ -140,14 +141,14 @@ public class Board{
                 } else {
                     SquareType type = (sq != null) ? sq.getType() : SquareType.NORMAL;
                     switch (type) {
-                        case SUN:  System.out.print(" *** |"); break;
-                        case MOON: System.out.print(" OOO |"); break;
-                        default:   System.out.print("     |"); break;
+                        case SUN:  System.out.print("  ☀️  |"); break;
+                        case MOON: System.out.print("  🌜  |"); break;
+                        default:   System.out.print("      |"); break;
                     }
                 }
             }
             System.out.println();
-            System.out.println("   " + repeat("------", SIZE) + "--");
+            System.out.println("   " + repeat("-------", SIZE) + "--");
         }
     }
 
@@ -160,7 +161,7 @@ public class Board{
         for (int i = 0; i < times; i++) sb.append(s);
         return sb.toString();
     }
- 
+
     @Override
     public String toString() {
         int occupied = 0;

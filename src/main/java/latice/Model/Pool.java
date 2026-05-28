@@ -5,9 +5,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class Pool {
-    private List<Tile> pool = new ArrayList<>();
-    private List<Tile> poolTwo = new ArrayList<>();
 
+    private List<Tile> pool = new ArrayList<>();
+   
     public Pool() {
         for (Color color : Color.values()) {
             for (Shape shape : Shape.values()) {
@@ -18,7 +18,9 @@ public class Pool {
         shuffle();
     }
 
-    public void shuffle() {
+
+	
+	public void shuffle() {
         Collections.shuffle(this.pool);
     }
 
@@ -30,38 +32,19 @@ public class Pool {
         return pool;
     }
     
-    public List<Tile> getPoolTwo() {
-        return poolTwo;
-    }
-    
     public int getSize() {
     	return pool.size();
     }
     
-    public int getSizeTwo() {
-    	return poolTwo.size();
-    }
+    public void addTile(Tile tile) {
+		pool.add(tile);
+	}
     
-    public void separateInTwoPool() {
-    	int initialSize = pool.size();
-        int targetSize = initialSize / 2;
-        
-        for (int cardIndex = initialSize - 1; cardIndex >= targetSize; cardIndex--) {
-            poolTwo.add(pool.remove(cardIndex));
-        }
-    }
-    
-    public void drawInitialRacks(Rack rack1, Rack rack2) {
-        for (int i = 0; i < Rack.MAX_SIZE; i++) {
-            if (!pool.isEmpty()) {
-                rack1.addTile(pool.remove(pool.size() - 1));
+    public void drawRack(Rack rack) {
+    	while(rack.getSize() != 5) {
+    		rack.addTile(pool.remove(0));
             }
-        }
-
-        for (int i = 0; i < Rack.MAX_SIZE; i++) {
-            if (!poolTwo.isEmpty()) {
-                rack2.addTile(poolTwo.remove(poolTwo.size() - 1));
-            }
-        }
-    }    
+    	this.shuffle();
+    }       
 }
+
