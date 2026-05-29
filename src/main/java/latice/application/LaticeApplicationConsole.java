@@ -1,5 +1,7 @@
 package latice.application;
 
+import java.util.HashMap;
+
 import latice.Model.Board;
 import latice.Model.Pool;
 import latice.Model.Rack;
@@ -25,6 +27,8 @@ public class LaticeApplicationConsole {
 		System.out.println("Rack1 = " + rackPlayerOne.getRack());
 		System.out.println("Rack2 = " + rackPlayerTwo.getRack());
 
+		Board board = new Board();
+        board.display();
 }
 
 }

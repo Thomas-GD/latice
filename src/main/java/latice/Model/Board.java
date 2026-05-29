@@ -37,11 +37,12 @@ public class Board{
 		return gridType;
 	}
 	
-	public Board(HashMap<Position, Tile> gridTile) {
+	public Board() {
 		this.gridTile = gridTile;
 	} 
 	
 	public boolean isTileAt(Position pos) {
+		if (this.gridTile == null) return false;
 		return this.gridTile.get(pos) instanceof Tile;
 	}
 	
@@ -75,7 +76,40 @@ public class Board{
 			return true;
 		}
 	}
+	
+	public void display() {
+        System.out.print("   ");
+        for (int col = 0; col < SIZE; col++) {
+            System.out.printf(" %d  ", col);
+        }
+        System.out.println();
 
+        for (int row = 0; row < SIZE; row++) {
+            System.out.printf("%d  ", row);
+            for (int col = 0; col < SIZE; col++) {
+                Position pos = new Position(row, col);
+
+                if (isTileAt(pos)) {
+                    Tile tile = getTile(pos);
+                    System.out.printf("[%s]", tile.toString());
+                } else {
+                    SquareType type = gridType.getOrDefault(pos, SquareType.NORMAL);
+                    switch (type) {
+                        case SUN:
+                            System.out.print("(S) ");
+                            break;
+                        case MOON:
+                            System.out.print("(M) ");
+                            break;
+                        default:
+                            System.out.print("[ ] ");
+                            break;
+                    }
+                }
+            }
+            System.out.println();
+        }
+    }
 	
 	/*
 
