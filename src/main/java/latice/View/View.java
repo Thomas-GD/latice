@@ -13,6 +13,7 @@ import javafx.scene.text.Text;
 import latice.Model.Board;
 import latice.Model.Player;
 import latice.Model.Position;
+import latice.Model.Referee;
 import latice.Model.SquareType;
 import latice.Model.Tile;
 
@@ -23,7 +24,7 @@ public class View {
     private HBox     rackBox;
     private Text     currentPlayerLabel;
 
-    public View() {
+    public View(Referee referee) {
         rootLayout = new VBox(15);
         rootLayout.setAlignment(Pos.CENTER);
         rootLayout.setPadding(new Insets(15));
@@ -48,6 +49,11 @@ public class View {
             "-fx-font-size: 14px; -fx-font-weight: bold; " +
             "-fx-background-radius: 8; -fx-padding: 8 20 8 20;"
         );
+        passButton.setOnAction(e -> {
+            referee.nextTurn();
+            displayRack(referee.getCurrentPlayer());
+            displayCurrentPlayer(referee.getCurrentPlayer());
+        });
 
         rootLayout.getChildren().addAll(
             currentPlayerLabel,
