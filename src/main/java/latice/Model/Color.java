@@ -1,12 +1,12 @@
 package latice.Model;
 
 public enum Color {
-	NAVY("navy"),
-	MAGENTA("magenta"),
-	RED("red"),
-	GREEN("green"),
-	TEAL("teal"),
-	ORANGE("orange");
+	NAVY("n"),
+	MAGENTA("m"),
+	RED("r"),
+	GREEN("g"),
+	TEAL("t"),
+	YELLOW("y");
 	
 	private final String code;
 	

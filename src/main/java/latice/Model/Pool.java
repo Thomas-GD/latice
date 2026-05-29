@@ -9,15 +9,8 @@ public class Pool {
     private List<Tile> pool = new ArrayList<>();
    
     public Pool() {
-        for (Color color : Color.values()) {
-            for (Shape shape : Shape.values()) {
-                pool.add(new Tile(color, shape));
-                pool.add(new Tile(color, shape));
-            }
-        }
-        shuffle();
+        this.pool=pool;
     }
-
 
 	
 	public void shuffle() {
