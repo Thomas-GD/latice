@@ -31,7 +31,7 @@ public class Player {
     	this.pool.drawRack(this.rack);
         }
 	
-	public List getRack() {
+	public List<Tile> getRack() {
 		return this.rack.getRack();
 	}
 	
