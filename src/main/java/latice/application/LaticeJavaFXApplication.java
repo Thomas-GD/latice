@@ -9,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import latice.Model.Board;
 import latice.Model.Player;
-import latice.Model.Pool;
 import latice.Model.Referee;
 import latice.Model.StandardPool;
 import latice.View.View;

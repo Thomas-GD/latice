@@ -3,6 +3,7 @@ package latice.Model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,6 +15,7 @@ class RefereeTest {
     private Referee referee;
     private Player player1;
     private Player player2;
+    private int MaxCycles = 10;
 
     @BeforeEach
     void setUp() {
@@ -134,5 +136,86 @@ class RefereeTest {
     	List<Player> temp = new ArrayList<Player>();
     	temp = referee.getPlayers();
     	assertEquals(players,temp);
+    }
+    
+    @Test
+    public void test_Count_Points_Zero_And_One() {
+        assertEquals(0, referee.countPoints(0));
+        assertEquals(0, referee.countPoints(1));
+    }
+
+    @Test
+    public void test_Count_Points_Two() {
+        assertEquals(1, referee.countPoints(2));
+    }
+
+    @Test
+    public void test_Count_Points_Three() {
+        assertEquals(2, referee.countPoints(3));
+    }
+
+    @Test
+    public void test_Count_Points_Four_Or_More() {
+        assertEquals(4, referee.countPoints(4));
+        assertEquals(4, referee.countPoints(10));
+    }
+
+    @Test
+    public void test_Is_Game_Over_False() {
+        assertFalse(referee.isGameOver(0));
+        assertFalse(referee.isGameOver(MaxCycles));
+    }
+
+    @Test
+    public void test_Is_Game_Over_True() {
+        assertTrue(referee.isGameOver(MaxCycles + 1));
+    }
+
+    @Test
+    public void test_Determine_Winner_By_Tiles() {
+        Player p1 = new Player("A");
+        Player p2 = new Player("B");
+
+        p1.setTilesPlaced(5);
+        p1.setPoint(2);
+
+        p2.setTilesPlaced(3);
+        p2.setPoint(10);
+
+        List<Player> players = Arrays.asList(p1, p2);
+
+        assertEquals(p1, referee.determineWinner(players));
+    }
+
+    @Test
+    public void test_Determine_Winner_By_Score() {
+        Player p1 = new Player("A");
+        Player p2 = new Player("B");
+
+        p1.setTilesPlaced(5);
+        p1.setPoint(2);
+
+        p2.setTilesPlaced(5);
+        p2.setPoint(10);
+
+        List<Player> players = Arrays.asList(p1, p2);
+
+        assertEquals(p2, referee.determineWinner(players));
+    }
+
+    @Test
+    public void test_Determine_Winner_Equality() {
+        Player p1 = new Player("A");
+        Player p2 = new Player("B");
+
+        p1.setTilesPlaced(5);
+        p1.setPoint(10);
+
+        p2.setTilesPlaced(5);
+        p2.setPoint(10);
+
+        List<Player> players = Arrays.asList(p1, p2);
+
+        assertNull(referee.determineWinner(players));
     }
 }
