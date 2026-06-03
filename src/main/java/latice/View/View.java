@@ -24,36 +24,40 @@ import latice.Model.Tile;
 public class View {
 
     private static final String DRAG_RACK_INDEX = "rack_index";
-    private static final int TILES_PER_TURN = 1;
+    private static final int    TILES_PER_TURN  = 1;
+    private static final int    RACK_MAX_SIZE   = 5;
+    private static final double TILE_SIZE       = 50.0;
 
-    private VBox     rootLayout;
-    private GridPane boardGrid;
-    private HBox     rackBox;
-    private Text     currentPlayerLabel;
+    private VBox      rootLayout;
+    private GridPane  boardGrid;
+    private GridPane  rackBand;
+    private Text      currentPlayerLabel;
+    private Text      turnCounterLabel;
+    private Text      rackNameLabel;
+    private HBox      rackTilesBox;
+    private Text      scoreLabel;
     private final Referee referee;
-    private int      tilesRemaining;
+    private int       tilesRemaining;
+    private int       turnCount;
 
     public View(Referee referee) {
-        this.referee = referee;
+        this.referee        = referee;
         this.tilesRemaining = TILES_PER_TURN;
+        this.turnCount      = 1;
 
         rootLayout = new VBox(15);
         rootLayout.setAlignment(Pos.CENTER);
         rootLayout.setPadding(new Insets(15));
         rootLayout.setStyle("-fx-background-color: #FFFFFF;");
 
-        currentPlayerLabel = new Text();
-        currentPlayerLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: black;");
+        HBox topBar = buildTopBar();
 
         boardGrid = new GridPane();
         boardGrid.setHgap(2);
         boardGrid.setVgap(2);
         boardGrid.setAlignment(Pos.CENTER);
 
-        rackBox = new HBox(10);
-        rackBox.setAlignment(Pos.CENTER);
-        rackBox.setPadding(new Insets(10));
-        rackBox.setStyle("-fx-background-color: #081256; -fx-background-radius: 10;");
+        rackBand = buildRackBand();
 
         Button passButton = new Button("Finir le tour ⏭");
         passButton.setStyle(
@@ -66,16 +70,93 @@ public class View {
             current.pool().drawRack(current.rack());
             referee.nextTurn();
             tilesRemaining = TILES_PER_TURN;
-            displayRack(referee.getCurrentPlayer());
-            displayCurrentPlayer(referee.getCurrentPlayer());
+            turnCount++;
+            refreshPlayerInfo(referee.getCurrentPlayer());
         });
 
-        rootLayout.getChildren().addAll(
-            currentPlayerLabel,
-            boardGrid,
-            rackBox,
-            passButton
-        );
+        rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, passButton);
+    }
+
+    private HBox buildTopBar() {
+        currentPlayerLabel = new Text();
+        currentPlayerLabel.setStyle(
+            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: black;");
+
+        turnCounterLabel = new Text();
+        turnCounterLabel.setStyle(
+            "-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: Black;");
+
+        Rectangle turnBox = new Rectangle(120, 36);
+        turnBox.setFill(Color.WHITE);
+        turnBox.setStroke(Color.BLACK);
+        turnBox.setStrokeWidth(2);
+        turnBox.setArcWidth(6);
+        turnBox.setArcHeight(6);
+
+        StackPane turnPane = new StackPane(turnBox, turnCounterLabel);
+        turnPane.setAlignment(Pos.CENTER);
+
+        HBox topBar = new HBox(20);
+        topBar.setAlignment(Pos.CENTER);
+        topBar.getChildren().addAll(currentPlayerLabel, turnPane);
+        return topBar;
+    }
+
+    private GridPane buildRackBand() {
+        GridPane grid = new GridPane();
+        grid.setStyle("-fx-background-color: #081256; -fx-background-radius: 10;");
+        grid.setPadding(new Insets(10));
+        grid.setAlignment(Pos.CENTER);
+
+        ColumnConstraints colName  = new ColumnConstraints();
+        colName.setPrefWidth(120);
+        colName.setMinWidth(120);
+        colName.setMaxWidth(120);
+        colName.setHalignment(javafx.geometry.HPos.CENTER);
+
+        ColumnConstraints colTiles = new ColumnConstraints();
+        colTiles.setPrefWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+        colTiles.setMinWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+        colTiles.setMaxWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+        colTiles.setHalignment(javafx.geometry.HPos.CENTER);
+
+        ColumnConstraints colScore = new ColumnConstraints();
+        colScore.setPrefWidth(120);
+        colScore.setMinWidth(120);
+        colScore.setMaxWidth(120);
+        colScore.setHalignment(javafx.geometry.HPos.CENTER);
+
+        grid.getColumnConstraints().addAll(colName, colTiles, colScore);
+
+        rackNameLabel = new Text();
+        rackNameLabel.setStyle(
+            "-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: white;");
+
+        rackTilesBox = new HBox(10);
+        rackTilesBox.setAlignment(Pos.CENTER);
+        rackTilesBox.setPrefWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+        rackTilesBox.setMinWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+        rackTilesBox.setMaxWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
+
+
+
+
+
+
+
+
+        scoreLabel = new Text();
+        scoreLabel.setStyle(
+            "-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: white;");
+
+
+
+
+        grid.add(rackNameLabel, 0, 0);
+        grid.add(rackTilesBox,  1, 0);
+        grid.add(scoreLabel,    2, 0);
+
+        return grid;
     }
 
     private Image loadImage(String fileName) {
@@ -93,6 +174,15 @@ public class View {
 
     public void displayCurrentPlayer(Player player) {
         currentPlayerLabel.setText("Tour de : " + player.getName());
+        turnCounterLabel.setText("Tour n°" + turnCount);
+    }
+
+    private void refreshPlayerInfo(Player player) {
+        currentPlayerLabel.setText("Tour de : " + player.getName());
+        turnCounterLabel.setText("Tour n°" + turnCount);
+        rackNameLabel.setText(player.getName() + " :");
+        scoreLabel.setText(player.getPoint() + " pts");
+        buildRackTiles(player);
     }
 
     public void displayBoard(Board board) {
@@ -120,15 +210,15 @@ public class View {
 
     private StackPane buildCell(Position pos, String bgFileName, Tile tile) {
         StackPane stack = new StackPane();
-        stack.setPrefSize(50, 50);
+        stack.setPrefSize(TILE_SIZE, TILE_SIZE);
 
         try {
             ImageView bg = new ImageView(loadImage(bgFileName));
-            bg.setFitWidth(50);
-            bg.setFitHeight(50);
+            bg.setFitWidth(TILE_SIZE);
+            bg.setFitHeight(TILE_SIZE);
             stack.getChildren().add(bg);
         } catch (Exception e) {
-            Rectangle fallback = new Rectangle(50, 50, Color.ROYALBLUE);
+            Rectangle fallback = new Rectangle(TILE_SIZE, TILE_SIZE, Color.ROYALBLUE);
             fallback.setStroke(Color.DARKBLUE);
             stack.getChildren().add(fallback);
         }
@@ -136,8 +226,8 @@ public class View {
         if (tile != null) {
             try {
                 ImageView tView = new ImageView(loadImage(buildTileFileName(tile)));
-                tView.setFitWidth(50);
-                tView.setFitHeight(50);
+                tView.setFitWidth(TILE_SIZE);
+                tView.setFitHeight(TILE_SIZE);
                 stack.getChildren().add(tView);
             } catch (Exception e) {
             }
@@ -195,11 +285,13 @@ public class View {
     }
 
     public void displayRack(Player player) {
-        rackBox.getChildren().clear();
+        rackNameLabel.setText(player.getName() + " :");
+        scoreLabel.setText(player.getPoint() + " pts");
+        buildRackTiles(player);
+    }
 
-        Text nameLabel = new Text(player.getName() + " : ");
-        nameLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: white;");
-        rackBox.getChildren().add(nameLabel);
+    private void buildRackTiles(Player player) {
+        rackTilesBox.getChildren().clear();
 
         for (int i = 0; i < player.getRack().size(); i++) {
             Tile tile = player.getRack().get(i);
@@ -207,16 +299,16 @@ public class View {
 
             try {
                 ImageView imageView = new ImageView(loadImage(tileFileName));
-                imageView.setFitWidth(50);
-                imageView.setFitHeight(50);
+                imageView.setFitWidth(TILE_SIZE);
+                imageView.setFitHeight(TILE_SIZE);
                 installDragSource(imageView, i);
-                rackBox.getChildren().add(imageView);
+                rackTilesBox.getChildren().add(imageView);
             } catch (Exception e) {
                 System.err.println("Image introuvable : " + tileFileName);
-                Rectangle fallback = new Rectangle(50, 50, Color.LIGHTGRAY);
+                Rectangle fallback = new Rectangle(TILE_SIZE, TILE_SIZE, Color.LIGHTGRAY);
                 fallback.setStroke(Color.RED);
                 installDragSource(fallback, i);
-                rackBox.getChildren().add(fallback);
+                rackTilesBox.getChildren().add(fallback);
             }
         }
     }
