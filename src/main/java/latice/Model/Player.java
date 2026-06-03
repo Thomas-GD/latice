@@ -62,6 +62,10 @@ public class Player {
 	public void setPoint(int point) {
 		this.point = point;
 	}
+	
+	public void addPoint(int point) {
+		this.point = this.point + point;
+	}
 
 	public int getTilesPlaced() {
 		return tilesPlaced;

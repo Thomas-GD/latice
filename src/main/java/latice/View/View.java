@@ -1,8 +1,11 @@
 package latice.View;
 
 import java.io.File;
+import java.util.List;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -23,25 +26,27 @@ import latice.Model.Tile;
 
 public class View {
 
-    private static final String DRAG_RACK_INDEX = "rack_index";
-    private static final int    TILES_PER_TURN  = 1;
-    private static final int    RACK_MAX_SIZE   = 5;
-    private static final double TILE_SIZE       = 50.0;
+    private static final int    TILES_PER_TURN = 1;
+    private static final int    RACK_MAX_SIZE  = 5;
+    private static final double TILE_SIZE      = 50.0;
 
-    private VBox      rootLayout;
-    private GridPane  boardGrid;
-    private GridPane  rackBand;
-    private Text      currentPlayerLabel;
-    private Text      turnCounterLabel;
-    private Text      rackNameLabel;
-    private HBox      rackTilesBox;
-    private Text      scoreLabel;
+    private VBox     rootLayout;
+    private GridPane boardGrid;
+    private GridPane rackBand;
+    private Text     currentPlayerLabel;
+    private Text     turnCounterLabel;
+    private Text     rackNameLabel;
+    private HBox     rackTilesBox;
+    private Text     scoreLabel;
+
     private final Referee referee;
-    private int       tilesRemaining;
-    private int       turnCount;
+    private final Board   board;
+    private int           tilesRemaining;
+    private int           turnCount;
 
     public View(Referee referee) {
         this.referee        = referee;
+        this.board          = referee.getBoard();
         this.tilesRemaining = TILES_PER_TURN;
         this.turnCount      = 1;
 
@@ -51,6 +56,7 @@ public class View {
         rootLayout.setStyle("-fx-background-color: #FFFFFF;");
 
         HBox topBar = buildTopBar();
+        turnCounterLabel.setText("Tour n\u00b0" + turnCount);
 
         boardGrid = new GridPane();
         boardGrid.setHgap(2);
@@ -59,7 +65,7 @@ public class View {
 
         rackBand = buildRackBand();
 
-        Button passButton = new Button("Finir le tour ⏭");
+        Button passButton = new Button("Finir le tour");
         passButton.setStyle(
             "-fx-background-color: #e67e22; -fx-text-fill: black; " +
             "-fx-font-size: 14px; -fx-font-weight: bold; " +
@@ -71,7 +77,13 @@ public class View {
             referee.nextTurn();
             tilesRemaining = TILES_PER_TURN;
             turnCount++;
-            refreshPlayerInfo(referee.getCurrentPlayer());
+
+            if (referee.isGameOver(turnCount/2)) {
+                showEndGame(referee.getPlayers());
+            } else {
+                refreshPlayerInfo(referee.getCurrentPlayer());
+                displayBoard();
+            }
         });
 
         rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, passButton);
@@ -84,7 +96,7 @@ public class View {
 
         turnCounterLabel = new Text();
         turnCounterLabel.setStyle(
-            "-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: Black;");
+            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: black;");
 
         Rectangle turnBox = new Rectangle(120, 36);
         turnBox.setFill(Color.WHITE);
@@ -108,7 +120,7 @@ public class View {
         grid.setPadding(new Insets(10));
         grid.setAlignment(Pos.CENTER);
 
-        ColumnConstraints colName  = new ColumnConstraints();
+        ColumnConstraints colName = new ColumnConstraints();
         colName.setPrefWidth(120);
         colName.setMinWidth(120);
         colName.setMaxWidth(120);
@@ -138,19 +150,9 @@ public class View {
         rackTilesBox.setMinWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
         rackTilesBox.setMaxWidth(RACK_MAX_SIZE * (TILE_SIZE + 10));
 
-
-
-
-
-
-
-
         scoreLabel = new Text();
         scoreLabel.setStyle(
             "-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: white;");
-
-
-
 
         grid.add(rackNameLabel, 0, 0);
         grid.add(rackTilesBox,  1, 0);
@@ -185,7 +187,7 @@ public class View {
         buildRackTiles(player);
     }
 
-    public void displayBoard(Board board) {
+    public void displayBoard() {
         boardGrid.getChildren().clear();
         int size = Board.SIZE;
 
@@ -202,10 +204,14 @@ public class View {
                 }
 
                 StackPane cell = buildCell(pos, bgFileName, board.getTile(pos));
-                installDropTarget(cell, pos, board);
+                installDropTarget(cell, pos);
                 boardGrid.add(cell, col, row);
             }
         }
+    }
+
+    public void displayBoard(Board ignored) {
+        displayBoard();
     }
 
     private StackPane buildCell(Position pos, String bgFileName, Tile tile) {
@@ -236,7 +242,7 @@ public class View {
         return stack;
     }
 
-    private void installDropTarget(StackPane cell, Position pos, Board board) {
+    private void installDropTarget(StackPane cell, Position pos) {
         cell.setOnDragOver((DragEvent e) -> {
             if (tilesRemaining > 0
                     && board.getTile(pos) == null
@@ -260,15 +266,16 @@ public class View {
                 try {
                     int rackIndex = Integer.parseInt(db.getString());
                     Player current = referee.getCurrentPlayer();
-                    Tile tile = current.getRack().get(rackIndex);
+                    Tile tile = current.rack().get(rackIndex);
 
                     boolean valid = referee.validatePlacement(tile, pos);
 
                     if (valid) {
                         board.placeTile(pos, tile);
-                        current.getRack().remove(rackIndex);
+                        current.rack().remove(rackIndex);
+                        current.addPoint(referee.countPoints(referee.countAdjacentTiles(pos),referee.getBoard().getSquareType(pos).getCode()));
                         tilesRemaining--;
-                        displayBoard(board);
+                        displayBoard();
                         displayRack(current);
                         ok = true;
                     } else {
@@ -293,8 +300,8 @@ public class View {
     private void buildRackTiles(Player player) {
         rackTilesBox.getChildren().clear();
 
-        for (int i = 0; i < player.getRack().size(); i++) {
-            Tile tile = player.getRack().get(i);
+        for (int i = 0; i < player.rack().getSize(); i++) {
+            Tile tile = player.rack().get(i);
             String tileFileName = buildTileFileName(tile);
 
             try {
@@ -352,6 +359,27 @@ public class View {
             rect.setOpacity(1.0);
             e.consume();
         });
+    }
+
+    private void showEndGame(List<Player> players ) {
+        Player winner = referee.determineWinner(players);
+
+        StringBuilder sb = new StringBuilder("Résultats finaux\n\n");
+        for (Player p : referee.getPlayers()) {
+            sb.append(p.getName())
+              .append(" : ").append(p.getTilesPlaced()).append(" tuiles posées")
+              .append(" | ").append(p.getPoint()).append(" pts\n");
+        }
+        sb.append("\n");
+        sb.append(winner != null
+            ? winner.getName() + " remporte la partie !"
+            : "égalité !");
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Fin de partie");
+        alert.setHeaderText("La partie est terminé !");
+        alert.setContentText(sb.toString());
+        alert.showAndWait();
     }
 
     private String buildTileFileName(Tile tile) {

@@ -37,6 +37,14 @@ public class Rack {
 	public int getSize() {
 		return rack.size();
 	}
+
+	public Tile get(int rackIndex) {
+		return this.rack.get(rackIndex);
+	}
+
+	public void remove(int rackIndex) {
+		this.rack.remove(rackIndex);
+	}
 	
 	
 	

@@ -121,10 +121,36 @@ public class Referee {
         return true;
     }
     
-    public int countPoints(int matchingNeighbors) {
+    public int countAdjacentTiles(Position pos) {
+        Position[] neighbors = {
+            new Position(pos.getX() + 1, pos.getY()),
+            new Position(pos.getX() - 1, pos.getY()),
+            new Position(pos.getX(), pos.getY() + 1),
+            new Position(pos.getX(), pos.getY() - 1)
+        };
+
+        int adjacentCount = 0;
+
+        for (Position neighbor : neighbors) {
+            Tile neighborTile = board.getTile(neighbor);
+
+            if (neighborTile != null) {
+                adjacentCount++;
+            }
+        }
+        return adjacentCount;
+    }
+    
+    public int countPoints(int matchingNeighbors,String squareType) {
         if (matchingNeighbors <= 1) return 0;
         if (matchingNeighbors == 2) return 1;
         if (matchingNeighbors == 3) return 2;
+        if (squareType == "sun") {
+        	if (matchingNeighbors <= 1) return 1;
+            if (matchingNeighbors == 2) return 2;
+            if (matchingNeighbors == 3) return 3;
+            return 5;
+        }
         return 4;
     }
     
