@@ -120,4 +120,45 @@ public class Referee {
         System.out.println("✅ Placement valide");
         return true;
     }
+    
+    public int countPoints(int matchingNeighbors) {
+        if (matchingNeighbors <= 1) return 0;
+        if (matchingNeighbors == 2) return 1;
+        if (matchingNeighbors == 3) return 2;
+        return 4;
+    }
+    
+    public boolean isGameOver(int cycle) {
+        return cycle > MAX_CYCLES;
+    }
+    
+    public Player determineWinner(List<Player> players) {
+        Player winner = null;
+        int maxTiles  = -1;
+        int maxScore  = -1;
+        boolean equality   = false;
+
+        for (Player p : players) {
+            if (p.getTilesPlaced() > maxTiles) {
+                maxTiles = p.getTilesPlaced();
+                maxScore = p.getPoint();
+                winner   = p;
+            } else if (p.getTilesPlaced() == maxTiles) {
+                if (p.getPoint() > maxScore) {
+                    maxScore = p.getPoint();
+                    winner   = p;
+                } else if (p.getPoint() == maxScore) {
+                    equality = true;
+                }
+            }
+        }
+        if (equality) {
+        	System.out.println("🤝 Personne ne gagne il y a une égalité parfaite 🤝");
+            return null;
+        } else {
+            return winner;
+        } 
+    }
+    
+    
 }
