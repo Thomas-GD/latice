@@ -27,13 +27,13 @@ public class TileTest {
     }
 
     @Test
-    void testConstructorAndGetters() {
+    void test_Constructor_And_Getters() {
         assertEquals(color1, baseTile.getColor(), "Le getter de couleur doit renvoyer la bonne couleur.");
         assertEquals(shape1, baseTile.getShape(), "Le getter de forme doit renvoyer la bonne forme.");
     }
 
     @Test
-    void testMatches() {
+    void test_Matches() {
         Tile sameColorAndShape = new Tile(color1, shape1);
         Tile sameColorOnly = new Tile(color1, shape2);
         Tile sameShapeOnly = new Tile(color2, shape1);
@@ -48,13 +48,13 @@ public class TileTest {
     }
 
     @Test
-    void testToString() {
+    void test_To_String() {
         String expectedString = color1.getCode() + " " + shape1.getCode();
         assertEquals(expectedString, baseTile.toString(), "Le format d'affichage du toString() doit correspondre.");
     }
 
     @Test
-    void testHashCode() {
+    void test_Hash_Code() {
         Tile identicalTile = new Tile(color1, shape1);
         Tile differentTile = new Tile(color2, shape2);
 
@@ -63,7 +63,7 @@ public class TileTest {
     }
 
     @Test
-    void testEquals() {
+    void test_Equals() {
         Tile identicalTile = new Tile(color1, shape1);
         Tile differentColor = new Tile(color2, shape1);
         Tile differentShape = new Tile(color1, shape2);

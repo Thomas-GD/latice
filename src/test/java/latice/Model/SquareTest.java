@@ -18,7 +18,7 @@ public class SquareTest {
     }
 
     @Test
-    void testToStringWhenEmptyDefault() {
+    void test_To_String_When_Empty_Default() {
 
         SquareType defaultType = SquareType.NORMAL; 
         Square square = new Square(defaultType);
@@ -27,7 +27,7 @@ public class SquareTest {
     }
     
     @Test
-    void testConstructorAndGetters() {
+    void test_Constructor_And_Getters() {
         SquareType expectedType = SquareType.SUN;
         Square square = new Square(expectedType);
         assertEquals(expectedType, square.getType(), "Le type doit correspondre.");
@@ -36,7 +36,7 @@ public class SquareTest {
     }
 
     @Test
-    void testSetTile() {
+    void test_Set_Tile() {
         Square square = new Square(SquareType.SUN);
         square.setTile(testTile);
         assertFalse(square.isEmpty(), "La case ne doit plus être vide.");
@@ -44,7 +44,7 @@ public class SquareTest {
     }
 
     @Test
-    void testRemoveTile() {
+    void test_Remove_Tile() {
         Square square = new Square(SquareType.SUN);
         square.setTile(testTile);
         square.removeTile();
@@ -53,7 +53,7 @@ public class SquareTest {
     }
 
     @Test
-    void testToStringWhenTileIsPresent() {
+    void test_To_String_When_Tile_Is_Present() {
         Square square = new Square(SquareType.SUN);
         square.setTile(testTile);
         String result = square.toString();
@@ -61,14 +61,14 @@ public class SquareTest {
     }
 
     @Test
-    void testToStringWhenEmptySun() {
+    void test_To_String_When_Empty_Sun() {
         Square square = new Square(SquareType.SUN);
         String result = square.toString();
         assertEquals("[ SUN ]", result);
     }
 
     @Test
-    void testToStringWhenEmptyMoon() {
+    void test_To_String_When_Empty_Moon() {
         Square square = new Square(SquareType.MOON);
         String result = square.toString();
         assertEquals("[MOON ]", result);
