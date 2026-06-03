@@ -38,7 +38,7 @@ public class Board{
 	}
 	
 	public Board() {
-		this.gridTile = gridTile;
+		this.gridTile = new HashMap<Position, Tile>();
 	} 
 	
 	public boolean isTileAt(Position pos) {

@@ -34,10 +34,11 @@ public class Pool {
 	}
     
     public void drawRack(Rack rack) {
-    	while(rack.getSize() != 5) {
-    		rack.addTile(pool.remove(0));
-            }
-    	this.shuffle();
-        } 
+    	while(rack.getSize() != 5 && pool.size()>0) {
+	    	rack.addTile(pool.remove(0));
+	    }
+	    this.shuffle();
+    }
+    
 }
 

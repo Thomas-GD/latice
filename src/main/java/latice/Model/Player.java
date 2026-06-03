@@ -43,6 +43,14 @@ public class Player {
         return this.pool.getPool();
     }
 	
+	public Pool pool() {
+        return this.pool;
+    }
+	
+	public Rack rack() {
+        return this.rack;
+    }
+	
 	public int getPoolSize() {
 		return this.pool.getSize();
 	}
