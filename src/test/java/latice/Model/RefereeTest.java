@@ -15,6 +15,7 @@ class RefereeTest {
     private Referee referee;
     private Player player1;
     private Player player2;
+    private Tile tile;
     private int MaxCycles = 10;
 
     @BeforeEach
@@ -26,7 +27,9 @@ class RefereeTest {
         players = new ArrayList<>();
         players.add(player1);
         players.add(player2);
-
+        
+        tile = new Tile(Color.RED, Shape.GECKO);
+        
         referee = new Referee(players, board);
     }
 
@@ -139,25 +142,53 @@ class RefereeTest {
     }
     
     @Test
-    public void test_Count_Points_Zero_And_One() {
-        assertEquals(0, referee.countPoints(0));
-        assertEquals(0, referee.countPoints(1));
+    public void testCountAdjacentTiles_NoNeighbors() {
+        Position pos = new Position(4, 4);
+        int count = referee.countAdjacentTiles(pos);
+        assertEquals(0, count);
     }
 
     @Test
-    public void test_Count_Points_Two() {
-        assertEquals(1, referee.countPoints(2));
+    public void testCountAdjacentTiles_WithSomeNeighbors() {
+        Position targetPos = new Position(4, 4);
+        
+        board.placeTile(new Position(5, 4), tile);
+        board.placeTile(new Position(4, 3), tile);
+        board.placeTile(new Position(5, 5), tile);
+
+        int count = referee.countAdjacentTiles(targetPos);
+        assertEquals(2, count);
     }
 
     @Test
-    public void test_Count_Points_Three() {
-        assertEquals(2, referee.countPoints(3));
+    public void testCountAdjacentTiles_MaxNeighbors() {
+        Position targetPos = new Position(4, 4);
+        
+        board.placeTile(new Position(5, 4), tile );
+        board.placeTile(new Position(3, 4), tile);
+        board.placeTile(new Position(4, 5), tile);
+        board.placeTile(new Position(4, 3), tile);
+
+        int count = referee.countAdjacentTiles(targetPos);
+        assertEquals(4, count);
     }
 
     @Test
-    public void test_Count_Points_Four_Or_More() {
-        assertEquals(4, referee.countPoints(4));
-        assertEquals(4, referee.countPoints(10));
+    public void testCountPoints_NormalSquare() {
+        assertEquals(0, referee.countPoints(0, "normal"));
+        assertEquals(0, referee.countPoints(1, "normal"));
+        assertEquals(1, referee.countPoints(2, "normal"));
+        assertEquals(2, referee.countPoints(3, "normal"));
+        assertEquals(4, referee.countPoints(4, "normal"));
+    }
+
+    @Test
+    public void testCountPoints_SunSquare() {
+        assertEquals(1, referee.countPoints(0, "sun"));
+        assertEquals(1, referee.countPoints(1, "sun"));
+        assertEquals(2, referee.countPoints(2, "sun"));
+        assertEquals(3, referee.countPoints(3, "sun"));
+        assertEquals(5, referee.countPoints(4, "sun")); 
     }
 
     @Test
