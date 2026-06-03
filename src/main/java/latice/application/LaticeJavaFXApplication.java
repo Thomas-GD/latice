@@ -52,3 +52,4 @@ public class LaticeJavaFXApplication extends Application {
         launch(args);
     }
 }
+//Commit de merge
