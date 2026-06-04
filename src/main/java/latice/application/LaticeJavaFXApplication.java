@@ -36,7 +36,7 @@ public class LaticeJavaFXApplication extends Application {
         
         Referee referee = new Referee(players, board);
         
-        View guiView = new View(referee);
+        View guiView = new View(referee, primaryStage);
         guiView.displayBoard(board);
         guiView.displayRack(referee.getCurrentPlayer());
         guiView.displayCurrentPlayer(referee.getCurrentPlayer());

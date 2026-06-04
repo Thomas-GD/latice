@@ -5,6 +5,7 @@ import java.util.List;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
@@ -17,6 +18,7 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 import latice.Model.Board;
 import latice.Model.Player;
 import latice.Model.Position;
@@ -43,12 +45,14 @@ public class View {
     private final Board   board;
     private int           tilesRemaining;
     private int           turnCount;
-
-    public View(Referee referee) {
-        this.referee        = referee;
-        this.board          = referee.getBoard();
+    private final Stage stage;
+    
+    public View(Referee referee,Stage stage) {
+        this.referee = referee;
+        this.stage = stage;
+        this.board = referee.getBoard();
         this.tilesRemaining = TILES_PER_TURN;
-        this.turnCount      = 1;
+        this.turnCount = 1;
 
         rootLayout = new VBox(15);
         rootLayout.setAlignment(Pos.CENTER);
@@ -85,8 +89,26 @@ public class View {
                 displayBoard();
             }
         });
+        
+        Button ruleButton = new Button("Voir les règles");
+        ruleButton.setStyle(
+                "-fx-background-color: #e67e22; -fx-text-fill: black; " +
+                "-fx-font-size: 14px; -fx-font-weight: bold; " +
+                "-fx-background-radius: 8; -fx-padding: 8 20 8 20;"
+            );
+            ruleButton.setOnAction(e -> {
+                Scene rulesScene = RulesScene.create(stage, stage.getScene());
+                stage.setScene(rulesScene);
+            });
+            
+        HBox hbxButton = new HBox();
+        hbxButton.getChildren().addAll(passButton,ruleButton);
+        hbxButton.setSpacing(10);
+        hbxButton.setAlignment(Pos.CENTER);
+        
+        
 
-        rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, passButton);
+        rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, hbxButton);
         Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
 
         BackgroundImage bg = new BackgroundImage(
