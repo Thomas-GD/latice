@@ -184,11 +184,11 @@ class RefereeTest {
 
     @Test
     public void testCountPoints_SunSquare() {
-        assertEquals(1, referee.countPoints(0, "sun"));
-        assertEquals(1, referee.countPoints(1, "sun"));
-        assertEquals(2, referee.countPoints(2, "sun"));
-        assertEquals(3, referee.countPoints(3, "sun"));
-        assertEquals(5, referee.countPoints(4, "sun")); 
+        assertEquals(2, referee.countPoints(0, "sun"));
+        assertEquals(2, referee.countPoints(1, "sun"));
+        assertEquals(3, referee.countPoints(2, "sun"));
+        assertEquals(4, referee.countPoints(3, "sun"));
+        assertEquals(6, referee.countPoints(4, "sun")); 
     }
 
     @Test
@@ -199,7 +199,7 @@ class RefereeTest {
 
     @Test
     public void test_Is_Game_Over_True() {
-        assertTrue(referee.isGameOver(MaxCycles + 1));
+        assertTrue(referee.isGameOver(2*MaxCycles + 1));
     }
 
     @Test

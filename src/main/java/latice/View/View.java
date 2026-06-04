@@ -97,8 +97,10 @@ public class View {
                 "-fx-background-radius: 8; -fx-padding: 8 20 8 20;"
             );
             ruleButton.setOnAction(e -> {
-                Scene rulesScene = RulesScene.create(stage, stage.getScene());
+                Scene currentGameScene = this.getScene(); 
+                Scene rulesScene = RulesScene.create(stage, currentGameScene);
                 stage.setScene(rulesScene);
+                stage.setFullScreen(true);
             });
             
         HBox hbxButton = new HBox();
@@ -415,6 +417,10 @@ public class View {
         String shapeStr  = tile.getShape().getCode().toLowerCase();
         String colorCode = tile.getColor().getCode();
         return shapeStr + "_" + colorCode + ".png";
+    }
+    
+    public Scene getScene() {
+        return rootLayout.getScene();
     }
 
     public void handleDragAndDrop() {

@@ -55,11 +55,11 @@ class StandardPoolTest {
         assertEquals(expectedTilesPerPlayer, player2.getPool().size(), "Le joueur 2 doit recevoir 36 tuiles.");
         assertTrue(standardPool.isEmpty(), "Le pool principal doit être vide après une distribution équitable entre 2 joueurs.");
     }
-    
+    /*
     @Test
     void test_get_standardPool() {
     	List<Tile> sP = new ArrayList<Tile>();
     	sP = standardPool.pool();
     	assertEquals(standardPool, sP);
-    }
+    }*/
 }

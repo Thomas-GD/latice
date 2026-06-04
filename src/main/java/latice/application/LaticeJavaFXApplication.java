@@ -19,7 +19,7 @@ public class LaticeJavaFXApplication extends Application {
     public void start(Stage primaryStage) {
     	
     	List<Player> players = new ArrayList<Player>();
-		players.addAll(Arrays.asList(new Player("Bébert"), new Player("dédé")));
+		players.addAll(Arrays.asList(new Player("Bébert"), new Player("Dédé")));
 		
         StandardPool standardPool = new StandardPool();
         
@@ -44,6 +44,7 @@ public class LaticeJavaFXApplication extends Application {
         Scene scene = new Scene(guiView.getRootLayout(), 750, 800);
         primaryStage.setTitle("Latice");
         primaryStage.setScene(scene);
+        primaryStage.setResizable(false);
         primaryStage.show();
     }
 

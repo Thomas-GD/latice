@@ -143,15 +143,15 @@ public class Referee {
     
     public int countPoints(int matchingNeighbors,String squareType) {
     	if (squareType.equals("sun")) {
-        	if (matchingNeighbors <= 1) return 1;
-            if (matchingNeighbors == 2) return 2;
-            if (matchingNeighbors == 3) return 3;
-            return 5;
+        	if (matchingNeighbors <= 1) return 2;
+            if (matchingNeighbors == 2) return 3;
+            if (matchingNeighbors == 3) return 4;
+            return 6;
         }else {
-    	if (matchingNeighbors <= 1) return 0;
-        if (matchingNeighbors == 2) return 1;
-        if (matchingNeighbors == 3) return 2;
-        return 4;
+        	if (matchingNeighbors <= 1) return 0;
+        	if (matchingNeighbors == 2) return 1;
+        	if (matchingNeighbors == 3) return 2;
+        	return 4;
         }
     }
     
