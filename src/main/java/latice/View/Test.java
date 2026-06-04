@@ -6,6 +6,7 @@ import java.util.List;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import latice.Model.Board;
 import latice.Model.Player;
@@ -18,18 +19,18 @@ public class Test extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 
-	    Scene[] menuScene = new Scene[1];
-	    Scene[] rulesScene = new Scene[1];
+	    Scene menuScene;
+	    Scene rulesScene;
 
-	    //rulesScene[0] = RulesScene.create(primaryStage, null);
-	    menuScene[0] = MenuScene.create(primaryStage, null, rulesScene[0]);
-	    //rulesScene[0] = RulesScene.create(primaryStage, menuScene[0]);
+	    menuScene = MenuScene.create(primaryStage, null, null);
 
-	    primaryStage.setTitle("Latice");
-	    primaryStage.setScene(menuScene[0]);
+	    rulesScene = RulesScene.create(primaryStage, menuScene);
+
+	    menuScene = MenuScene.create(primaryStage, null, rulesScene);
+
+	    primaryStage.setScene(menuScene);
 	    primaryStage.show();
 	}
-
     public static void main(String[] args) {
         launch(args);
     }
