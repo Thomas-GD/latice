@@ -155,8 +155,8 @@ public class Referee {
         }
     }
     
-    public boolean isGameOver(int cycle) {
-        return cycle > MAX_CYCLES;
+    public boolean isGameOver(int round) {
+        return round > MAX_CYCLES*2;
     }
     
     public Player determineWinner(List<Player> players) {

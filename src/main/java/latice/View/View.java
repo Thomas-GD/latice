@@ -52,7 +52,7 @@ public class View {
         this.stage = stage;
         this.board = referee.getBoard();
         this.tilesRemaining = TILES_PER_TURN;
-        this.turnCount = 1;
+        this.turnCount = 0;
 
         rootLayout = new VBox(15);
         rootLayout.setAlignment(Pos.CENTER);
@@ -82,7 +82,7 @@ public class View {
             tilesRemaining = TILES_PER_TURN;
             turnCount++;
 
-            if (referee.isGameOver(turnCount/2)) {
+            if (referee.isGameOver(turnCount)) {
                 showEndGame(referee.getPlayers());
             } else {
                 refreshPlayerInfo(referee.getCurrentPlayer());
@@ -302,6 +302,7 @@ public class View {
                         board.placeTile(pos, tile);
                         current.rack().remove(rackIndex);
                         current.addPoint(referee.countPoints(referee.countAdjacentTiles(pos),referee.getBoard().getSquareType(pos).getCode()));
+                        current.setTilesPlaced(current.getTilesPlaced() + 1);
                         tilesRemaining--;
                         displayBoard();
                         displayRack(current);
