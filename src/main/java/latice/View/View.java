@@ -53,10 +53,10 @@ public class View {
         rootLayout = new VBox(15);
         rootLayout.setAlignment(Pos.CENTER);
         rootLayout.setPadding(new Insets(15));
-        rootLayout.setStyle("-fx-background-color: #FFFFFF;");
+        //rootLayout.setStyle("-fx-background-color: #FFFFFF;");
 
         HBox topBar = buildTopBar();
-        turnCounterLabel.setText("Tour n\u00b0" + turnCount);
+        turnCounterLabel.setText("Tour n°" + turnCount);
 
         boardGrid = new GridPane();
         boardGrid.setHgap(2);
@@ -87,25 +87,31 @@ public class View {
         });
 
         rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, passButton);
+        Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
+
+        BackgroundImage bg = new BackgroundImage(
+                bgImage,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                new BackgroundSize(1.0, 1.0, true, true, false, true)
+        );
+
+        rootLayout.setBackground(new Background(bg));
+        
     }
 
     private HBox buildTopBar() {
         currentPlayerLabel = new Text();
         currentPlayerLabel.setStyle(
-            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: black;");
+            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: white;");
 
         turnCounterLabel = new Text();
         turnCounterLabel.setStyle(
-            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: black;");
+            "-fx-font-size: 20px; -fx-font-weight: bold; -fx-fill: white;");
 
-        Rectangle turnBox = new Rectangle(120, 36);
-        turnBox.setFill(Color.WHITE);
-        turnBox.setStroke(Color.BLACK);
-        turnBox.setStrokeWidth(2);
-        turnBox.setArcWidth(6);
-        turnBox.setArcHeight(6);
 
-        StackPane turnPane = new StackPane(turnBox, turnCounterLabel);
+        StackPane turnPane = new StackPane(turnCounterLabel);
         turnPane.setAlignment(Pos.CENTER);
 
         HBox topBar = new HBox(20);
