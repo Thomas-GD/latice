@@ -111,8 +111,8 @@ public class View {
         
 
         rootLayout.getChildren().addAll(topBar, boardGrid, rackBand, hbxButton);
-        Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
-
+        //Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
+        Image bgImage = new Image(getClass().getResourceAsStream("/images/Background.png"));
         BackgroundImage bg = new BackgroundImage(
                 bgImage,
                 BackgroundRepeat.NO_REPEAT,

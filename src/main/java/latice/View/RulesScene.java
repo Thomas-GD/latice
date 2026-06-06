@@ -60,7 +60,8 @@ public class RulesScene {
         
         StackPane root = new StackPane(layout);
         
-        Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
+        //Image bgImage = new Image("file:C:\\Users\\thoma\\Pictures\\Background.png");
+        Image bgImage = new Image(RulesScene.class.getResourceAsStream("/images/Background.png"));
 
         BackgroundImage bg = new BackgroundImage(
                 bgImage,
