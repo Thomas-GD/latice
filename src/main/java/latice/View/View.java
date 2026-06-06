@@ -192,12 +192,8 @@ public class View {
     }
 
     private Image loadImage(String fileName) {
-        String path = System.getProperty("user.home") + "\\Pictures\\" + fileName;
-        Image img = new Image(new File(path).toURI().toString());
-        if (img.isError()) {
-            System.out.println("ERREUR image : " + path + " -> " + img.getException().getMessage());
-        }
-        return img;
+        //String path = System.getProperty("user.home") + "\\Pictures\\" + fileName;
+    	return new Image(getClass().getResourceAsStream("/images/" + fileName));
     }
 
     public VBox getRootLayout() {
